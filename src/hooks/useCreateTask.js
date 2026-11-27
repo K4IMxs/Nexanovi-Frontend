@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { useAuth } from '../context/AuthContext'
 import { taskService } from '../services/taskService'
+import { useAuth } from '../context/AuthContext' // ajuste para o caminho/export do seu AuthContext
+
 function useCreateTask(aoConcluir) {
-    const auth = useAuth()
+    const { user, usuario } = useAuth() // ou const auth = useAuth()
     const [enviando, setEnviando] = useState(false)
     const [erro, setErro] = useState(null)
 
@@ -10,14 +11,18 @@ function useCreateTask(aoConcluir) {
         setEnviando(true)
         setErro(null)
         try {
-            const userObj = auth?.user || auth?.usuario
+            const userObj = user || usuario
             const userId = userObj && userObj.id
-            
+
             if (!userId) {
-                console.log('Conteúdo retornado pelo AuthContext:', auth)
-                throw new Error('Utilizador não autenticado.')
+                throw new Error('Usuário não autenticado.')
             }
-            const nova = await taskService.criar({ ...dados, userId: userId, usuarioId: userId })
+
+            // Se taskService.criar esperar objeto:
+            const nova = await taskService.criar({ ...dados, userId, usuarioId: userId })
+            // Se taskService.criar esperar argumentos separadamente, use:
+            // const nova = await taskService.criar(dados, userId)
+
             aoConcluir?.(nova)
             return nova
         } catch (e) {
@@ -30,4 +35,5 @@ function useCreateTask(aoConcluir) {
 
     return { criar, enviando, erro }
 }
+
 export { useCreateTask }

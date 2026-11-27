@@ -1,77 +1,67 @@
-/* eslint-disable react-refresh/only-export-components */
-
-import { createContext, useContext, useEffect, useState } from 'react'
-import { userService } from '../services/userServices'
-import { readPersistedUserID, persistedUserID } from './AuthStorage'
+import { createContext, useContext, useEffect, useState } from "react";
+import { registrarAoSessaoInvalida } from '../services/httpClient';
+import { usuarioService } from "../services/userServices";
+import { lerToken, persistirToken } from './authStorage';
 const AuthContext = createContext(null)
 function AuthProvider({ children }) {
-    const [user, setUser] = useState(null)
-    const [loading, setLoading] = useState(true)
+    const [usuario, setUsuario] = useState(null)
+    const [carregando, setCarregando] = useState(true)
     useEffect(() => {
-        let cancel = false
-        async function hydrate() {
-            const usuarioIdPersistido = readPersistedUserID()
-            if (!usuarioIdPersistido) {
-                if (!cancel) setLoading(false)
-                return
-            }
+        let cancelado = false
+        registrarAoSessaoInvalida(() => {
+            persistirToken(null)
+            setUsuario(null)    
+        })
+ 
+        async function hidratar() {
+            if (!lerToken()) return
             try {
-                const found = await userService.searchById(usuarioIdPersistido)
-                if (cancel) {
-                    return
-                }
-                if (found) {
-                    setUser(found)
-                } else {
-                    persistedUserID(null)
-                }
-            } catch (error) {
-                console.error("Erro ao carregar utilizador:", error)
-            } finally {
-                if (!cancel) {
-                    setLoading(false)
-                }
-            }
-        }
-        hydrate()
+                const conta = await usuarioService.buscarContaAtual()
+                if (!cancelado) setUsuario(conta)
+            } catch {
+                // 401 já foi tratado pelo httpClient; API fora do ar = segue deslogado}
+            }}
+        hidratar().finally(() => !cancelado && setCarregando(false))
         return () => {
-            cancel = true
+            cancelado = true
         }
     }, [])
-    async function  login(email, password) {
-        const found = await userService.verifyCredentials(email, password)
-        if (!found) {
+    function abrirSessao(sessao) {
+    persistirToken(sessao.accessToken)
+    setUsuario(sessao.usuario)
+    return sessao.usuario
+    }
+    async function login(email, senha) {
+        const sessao = await usuarioService.verificarCredenciais(email, senha)
+        if (!sessao) {
             return null
         }
-        setUser(found)
-        persistedUserID(found.id)
-        return found
+        return abrirSessao(sessao)
     }
     function logout() {
-        setUser(null)
-        persistedUserID(null)
+        setUsuario(null)
+        persistirToken(null)
     }
-    async function cadastrar(dades) {
-        const newUser = await userService.create(dades)
-        setUser(newUser)
-        persistedUserID(newUser.id)
-        return newUser
+    async function cadastrar(dados) {
+        await usuarioService.criar(dados)
+        return login(dados.email, dados.senha)
+ 
     }
-    const value = {
-        user,
-        authenticated: !!user,
-        loading,
+    const valor = {
+        usuario,
+        autenticado: !!usuario,
+        carregando,
         login,
         logout,
         cadastrar,
     }
-    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+    return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>
 }
 function useAuth() {
-    const context = useContext(AuthContext)
-    if (!context) {
+    const contexto = useContext(AuthContext)
+    if (!contexto) {
         throw new Error('useAuth precisa ser usado dentro de um AuthProvider')
     }
-    return context
+    return contexto
 }
-export { AuthProvider, useAuth}
+export { AuthProvider, useAuth }
