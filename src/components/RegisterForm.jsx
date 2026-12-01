@@ -50,9 +50,9 @@ function RegisterForm() {
 
         try {
             await cadastrar({
-                name: dados.name,
+                nome: dados.name,
                 email: dados.email,
-                password: dados.password
+                senha: dados.password,
             })
 
             navigate('/login')

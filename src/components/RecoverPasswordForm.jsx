@@ -8,7 +8,7 @@ import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
 // Pede à API o e-mail com o link de redefinição.
-import { usuarioService } from '../services/usuarioService'
+import { usuarioService } from '../services/userServices'
 import styles from '../styles/components/RecoverPasswordForm.module.css'
 
 const scheme = z.object({

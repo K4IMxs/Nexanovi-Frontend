@@ -7,18 +7,26 @@ import { TaskForm } from '../components/TaskForm'
 import { TaskList } from '../components/TaskList'
 import { useTasks } from '../hooks/useTasks'
 import styles from '../styles/pages/TaskPage.module.css'
+
+const POR_PAGINA = 10
 const FILTROS_INICIAIS = { busca: '', status: 'todas', prioridade: 'todas', ordenarPor: 'recente' }
+
 function TaskPage() {
     const [filtros, setFiltros] = useState(FILTROS_INICIAIS)
     const [limite, setLimite] = useState(POR_PAGINA)
-    const { dado: tasks, total, carregando, erro, recarregar } = useTasks({ ...filtros, limite
-    })
+    const { dado: tasks, total, carregando, erro, recarregar } = useTasks({ ...filtros, limite })
+
     function aoMudarFiltros(patch) {
         setFiltros((atual) => ({ ...atual, ...patch }))
         setLimite(POR_PAGINA)
     }
+
     const temFiltroAtivo =
         filtros.busca.trim().length >= 3 || filtros.status !== 'todas' || filtros.prioridade !== 'todas'
+
+    const quantidade = tasks?.length ?? 0
+    const temMais = total != null ? quantidade < total : quantidade >= limite
+
     return (
         <div className={styles.wrapper}>
             <div className={styles.cabecalho}>
@@ -33,19 +41,23 @@ function TaskPage() {
             <Card className={styles.card}>
                 <TaskFilters filtros={filtros} onChangeFiltros={aoMudarFiltros} />
             </Card>
+
             <PageStateBoundary
                 carregando={carregando}
                 erro={erro}
                 recarregar={recarregar}
                 mensagemCarregando="Carregando tarefas..."
             >
-                <TaskList tasks={task ?? []} temFiltroAtivo={temFiltroAtivo} onAlterada={recarregar} />
-                {tasks?.length > 0 ? (
+                <TaskList tasks={tasks ?? []} temFiltroAtivo={temFiltroAtivo} onAlterada={recarregar} />
+
+                {quantidade > 0 ? (
                     <div className={styles.paginacao}>
                         <span>
-                            Mostrando {tasks.length} de {total} tarefas
+                            {total != null
+                                ? `Mostrando ${quantidade} de ${total} tarefas`
+                                : `Mostrando ${quantidade} tarefas`}
                         </span>
-                        {tasks.length < total ? (
+                        {temMais ? (
                             <Button variant="ghost" onClick={() => setLimite((atual) => atual + POR_PAGINA)}>
                                 Carregar mais
                             </Button>

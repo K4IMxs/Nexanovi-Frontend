@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { AlertTriangle, Calendar, CheckCircle2, ClipboardList, Clock, PartyPopper } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Card } from '../components/Card'
@@ -26,12 +25,6 @@ function DashboardPage() {
     resumo.recarregar()
     proximasTarefas.recarregar()
   }
-
-  useEffect(() => {
-    if (typeof recarregar === 'function') {
-      recarregar()
-    }
-  }, [recarregar])
 
   const primeiroNome = usuario?.nome?.split(' ')[0] ?? ''
   const numeros = resumo.dado ?? { total: 0, pendentes: 0, concluidas: 0, atrasadas: 0 }

@@ -9,7 +9,7 @@ import { LandingPage } from "../Pages/LandingPage";
 import { LoginPage } from "../Pages/LoginPage";
 import { NotFoundPage } from "../Pages/NotFoundPage";
 import { RecoverPasswordPage } from "../Pages/RecoverPasswordPage";
-import { RedefinirSenhaPage } from '../Pages/RedefinirSenhaPage'
+import { ResetPasswordPage } from '../Pages/RedefinirSenhaPage'
 import { About } from '../Pages/About';
 import { TaskPage } from '../Pages/TaskPage'
 
@@ -23,9 +23,9 @@ const routerConfig = [
             {path: "/", element: <LandingPage />},
             {path: "/login", element: <LoginPage />},
             {path: "/register", element: <RegisterPage />},
+            {path: "/redefinir-senha", element: <ResetPasswordPage />},
+            {path: "/recuperar-senha", element: <RecoverPasswordPage />},
             {path: "/about", element: <About /> },    
-            {path: "RecoverPassword", element: <RecoverPasswordPage />},
-            { path: '/redefinir-senha', element: <RedefinirSenhaPage /> },
             {path: "*", element: <NotFoundPage />},
         ]
      },

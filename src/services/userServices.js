@@ -23,7 +23,10 @@ async function solicitarRedefinicao(email) {
 }
 
 async function redefinirSenha(token, novaSenha) {
-    return requisicao('/usuarios/redefinir-senha', { metodo: 'POST', corpo: { token, novaSenha} })
+    return requisicao('/usuarios/redefinir-senha', {
+        metodo: 'POST',
+        corpo: { token, novaSenha },
+    })
 }
 
 const usuarioService = {

@@ -53,8 +53,7 @@ async function enviar(caminho, { metodo = 'GET', corpo, consulta } = {}) {
     if (resposta.status === 401 && token) {
       aoSessaoInvalida()
     }
-    throw new ErroHttp(resposta.status, dados?.detail ?? `Erro ${resposta.status} ao falar com o
-servidor.`)
+    throw new ErroHttp(resposta.status, dados?.detail ?? `Erro ${resposta.status} ao falar com o servidor.`)
   }
   return { dados, resposta }
 }

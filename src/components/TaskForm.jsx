@@ -9,9 +9,17 @@ import { Input } from './Input'
 import { Select } from './Select'
 import styles from '../styles/components/TaskForm.module.css'
 
+// "valor" tem de ser exatamente o que o backend aceita (com acento, minúsculo)
+const PRIORIDADES = [
+  { valor: 'baixa', rotulo: 'Baixa' },
+  { valor: 'média', rotulo: 'Média' },
+  { valor: 'alta', rotulo: 'Alta' },
+  { valor: 'urgente', rotulo: 'Urgente' },
+]
+
 const esquema = z.object({
   titulo: z.string().min(1, 'Informe o título da tarefa.'),
-  prioridade: z.enum(['baixa', 'media', 'alta', 'urgente']),
+  prioridade: z.enum(['baixa', 'média', 'alta', 'urgente']),
   prazo: z.string().optional(),
 })
 
@@ -30,7 +38,7 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
     defaultValues: {
       titulo: tarefaEmEdicao?.titulo ?? '',
       prazo: tarefaEmEdicao?.prazo ?? '',
-      prioridade: tarefaEmEdicao?.prioridade ?? 'media',
+      prioridade: tarefaEmEdicao?.prioridade ?? 'média',
     },
   })
 
@@ -42,7 +50,10 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
     const payload = { ...dados, prazo: dados.prazo || null }
     try {
       if (editando) {
-        await atualizar(tarefaEmEdicao.id, payload)
+        await atualizar(tarefaEmEdicao.id, {
+          ...payload,
+          status: tarefaEmEdicao.status,
+        })
       } else {
         await criar(payload)
         reset()
@@ -70,10 +81,11 @@ function TaskForm({ tarefaEmEdicao, aoSalvar, aoCancelar }) {
           id={`${idBase}-prioridade`}
           {...register('prioridade')}
         >
-          <option value="baixa">Baixa</option>
-          <option value="media">Média</option>
-          <option value="alta">Alta</option>
-          <option value="urgente">Urgente</option>
+          {PRIORIDADES.map((p) => (
+            <option key={p.valor} value={p.valor}>
+              {p.rotulo}
+            </option>
+          ))}
         </Select>
 
         <Input

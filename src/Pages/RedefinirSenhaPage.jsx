@@ -1,12 +1,12 @@
-import { RedefinirSenhaForm } from '../components/RedefinirSenhaForm'
-import styles from '../styles/pages/RecuperarSenhaPage.module.css'
+import { RecoverPasswordForm } from '../components/RecoverPasswordForm'
+import styles from '../styles/pages/RecoverPasswordPage.module.css'
 
-function RedefinirSenhaPage() {
+function ResetPasswordPage() {
   return (
     <div className={styles.wrapper}>
-      <RedefinirSenhaForm />
+      <RecoverPasswordForm />
     </div>
   )
 }
 
-export { RedefinirSenhaPage }
+export { ResetPasswordPage }

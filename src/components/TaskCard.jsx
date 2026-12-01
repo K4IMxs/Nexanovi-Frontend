@@ -15,12 +15,12 @@ function TaskCard({ task, onAlterada }) {
     const [erro, setErro] = useState(null)
     const { atualizar, enviando: alternando } = useUpdateTask(onAlterada)
     const { excluir, enviando: excluindo } = useDeleteTask(onAlterada)
-    const concluida = task.status === 'concluida'
+    const concluida = task.status === 'concluída'
     const atrasada = estaAtrasada(task)
     async function aoAlternarStatus() {
         setErro(null)
         try {
-            await atualizar(task.id, { status: concluida ? 'pendente' : 'concluida' })
+            await atualizar(task.id, { status: concluida ? 'pendente' : 'concluída' })
         } catch (e) {
             setErro(e.message)
         }
