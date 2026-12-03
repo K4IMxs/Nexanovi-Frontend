@@ -18,7 +18,7 @@ const scheme = z.object({
 /** Pede à API (`POST /usuarios/esqueci-senha`) um link de redefinição, que ela
 envia por e-mail pelo Resend. A API responde a MESMA frase exista ou não a
 conta — não revelar se um e-mail está cadastrado é prática de segurança —,
-e a tela só repete essa frase.**/
+e a tela só repete essa frase. **/
 
 function RecoverPasswordForm() {
     // `null` = mostra o formulário; com a frase da API = mostra a confirmação.
@@ -28,16 +28,18 @@ function RecoverPasswordForm() {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
-    } = useForm({resolver: zodResolver(scheme) })
+    } = useForm({ resolver: zodResolver(scheme) })
+
     async function aoSubmit({ email }) {
         setErroGeral(null)
         try {
             const resposta = await usuarioService.solicitarRedefinicao(email)
-            setMensagem(resposta.mensagem)
+            setMessage(resposta.mensagem)
         } catch (erro) {
             setErroGeral(erro.message)
         }
     }
+
     if (message) {
         return (
             <Card className={styles.Card}>
@@ -49,10 +51,11 @@ function RecoverPasswordForm() {
             </Card>
         )
     }
+
     return (
         <Card className={styles.Card}>
             <h1 className={styles.title}>Recuperar senha</h1>
-            <p className={styles.message}> Informe seu e-mail e enviaremos intruções de recuperação</p>
+            <p className={styles.message}>Informe seu e-mail e enviaremos instruções de recuperação</p>
             <form onSubmit={handleSubmit(aoSubmit)} className={styles.form} noValidate>
                 <Input
                     label="E-mail"
@@ -67,8 +70,8 @@ function RecoverPasswordForm() {
                     <p role="alert" className={styles.erroGeral}>
                         {erroGeral}
                     </p>
-                ): null}
-                <Button type="submit" variant="primary" disable={isSubmitting}>
+                ) : null}
+                <Button type="submit" variant="primary" disabled={isSubmitting}>
                     {isSubmitting ? 'Enviando...' : 'Enviar instruções'}
                 </Button>
             </form>
@@ -77,5 +80,6 @@ function RecoverPasswordForm() {
             </p>
         </Card>
     )
-} export {RecoverPasswordForm}
-    
+}
+
+export { RecoverPasswordForm }

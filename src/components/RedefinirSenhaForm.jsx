@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
-import { usuarioService } from '../services/usuarioService'
+import { usuarioService } from '../services/userServices'
 import styles from '../styles/components/RecoverPasswordForm.module.css'
 
 const esquema = z

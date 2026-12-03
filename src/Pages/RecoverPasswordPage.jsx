@@ -3,8 +3,8 @@ import styles from '../styles/pages/RecoverPasswordPage.module.css'
 
 function RecoverPasswordPage() {
     return(
-    <div className={styles.wrapper}>
-        <RecoverPasswordForm />
-    </div>
+        <div className={styles.wrapper}>
+            <RecoverPasswordForm />
+        </div>
     )
 }export { RecoverPasswordPage }

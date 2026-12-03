@@ -1,10 +1,10 @@
-import { RecoverPasswordForm } from '../components/RecoverPasswordForm'
+import { RedefinirSenhaForm } from '../components/RedefinirSenhaForm'
 import styles from '../styles/pages/RecoverPasswordPage.module.css'
 
 function ResetPasswordPage() {
   return (
     <div className={styles.wrapper}>
-      <RecoverPasswordForm />
+      <RedefinirSenhaForm />
     </div>
   )
 }
