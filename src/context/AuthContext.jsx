@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react"
 import { registrarAoSessaoInvalida } from '../services/httpClient'
 import { usuarioService } from "../services/userServices"
-import { lerToken, persistirToken } from './authStorage'
+import { lerToken, persistirToken } from './AuthStorage'
 
 const AuthContext = createContext(null)
 
